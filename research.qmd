@@ -1,5 +1,7 @@
 ---
 title: "Research"
+toc: true
+toc-depth: 2
 execute:
   echo: false
 ---
@@ -12,57 +14,36 @@ bib <- "references.bib"
 
 ## Trust in government
 
-### Published articles
+This part of my research focuses on citizens' institutional trust and especially how citizens’ encounters with the state shape their trust in public institutions. My primary contribution is to the understanding of the micro-foundations of institutional trust. Specifically, my research demonstrates that institutional trust is shaped by factors such as outcomes and the behavior of frontline workers. At the political level, trust follows how efficiently governments deliver on their promises, especially among citizens who support them. Much of the research speaks to a larger question of how the public sector can be designed to deliver services of high quality to the people who need it the most without compromising the trust of citizens.
 
 ```{r}
 #| output: asis
-pub_list(bib, theme = "trust", status = "published")
+pub_section(bib, "trust")
 ```
 
-## Administrative burden
+## Administrative burden (experiences of the encounter)
 
-### Published articles
+Encounters with the state are not only evaluated (e.g., through trust), and the second research agenda dives deeper into the encounter itself and asks how people *experience* the encounter. Here, I focus on administrative burden, the learning, compliance, and psychological costs of dealing with public authorities, which is a central part of how encounters are experienced. I study what shapes these experiences beyond the demands themselves, and show that the outcome people receive, from an approved application to an election win, colors how burdensome the encounter feels. In a study that binds the two first research agendas together, I have also examined whether compliance demands affect perceived fairness and trust both among the general public and welfare recipients facing the demands.
 
 ```{r}
 #| output: asis
-pub_list(bib, theme = "burdens", status = "published")
+pub_section(bib, "burdens")
 ```
 
-### Working papers
+## Differential treatment and bias
+
+My third research agenda examines how citizens and frontline workers evaluate and treat each other in citizen-state interactions. This concerns both discrimination at the frontline -- whether frontline workers treat citizens equally, but also how citizens evaluate and stereotype about public employees and potentially whether they discriminate against frontline workers (e.g., when selecting frontline workers in a quasi-market).
 
 ```{r}
 #| output: asis
-pub_list(bib, theme = "burdens", status = "workingpaper")
+pub_section(bib, "discrimination")
 ```
 
-## Discrimination and frontline workers
+## Other work: the effect family interventions on well-being of adults and children
 
-### Published articles
-
-```{r}
-#| output: asis
-pub_list(bib, theme = "discrimination", status = "published")
-```
-
-### Working papers
+This work evaluates programs that support parents' (with children) couple relationships with the aim of increasing well-being among both adults and children. The work includes testing the effectiveness of a *stepped care model* ([Vores Parforhold](https://psy.au.dk/forskning/forskningsprojekter/vores-parforhold)), where treatments of increasing intensities can be matched to needs of the specific family. The overall intention is to close the gap between the need for and the uptake of relationship support for parenting couples. The model been developed in collaboration with the NGO *Styrk Familierne* and implemented in several Danish municipalities. As researchers we are documenting the effect of the stepped care model. One of the aims of this stepped care model has been to break down barriers to get relationship help and guidance (of which some are provided by the public sector/the participating municipalities).
 
 ```{r}
 #| output: asis
-pub_list(bib, theme = "discrimination", status = "workingpaper")
-```
-
-## Couple and family well-being
-
-### Published articles
-
-```{r}
-#| output: asis
-pub_list(bib, theme = "couples", status = "published")
-```
-
-### Working papers
-
-```{r}
-#| output: asis
-pub_list(bib, theme = "couples", status = "workingpaper")
+pub_section(bib, "couples")
 ```

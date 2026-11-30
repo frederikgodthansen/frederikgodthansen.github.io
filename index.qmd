@@ -19,9 +19,11 @@ about:
       href: cv.pdf
 ---
 
-I am a tenure-track assistant professor at the Department of Political Science, University of Southern Denmark, affiliated with the Public Administration Research Group. My research systematically examines how citizens' encounters with the state shape their trust in public institutions. My primary contribution is to the understanding of the micro-foundations of institutional trust. Specifically, my research demonstrates that institutional trust is shaped by perceptions of outcomes, fair processes, and relations with frontline workers, and politicians' ability to efficiently deliver on promised policy objectives. This research agenda has resulted in a series of publications in leading international journals and established my expertise in institutional trust and causal inference through survey experiments.
+I am a tenure-track assistant professor at the Department of Political Science and Public Management, University of Southern Denmark (Public Administration Research Group).
 
-I received my PhD in political science at Aarhus University in November 2021.
+My research is mainly within public administration and relates to themes such as trust in government, administrative burden, and discrimination in the public sector. Most of my research centers on these issues, and takes as its point of departure what happens when citizens meet the state. I study citizen-state interactions in three related and connected research agendas: what shapes how citizen evaluate public institutions and which role does interactions with the state play; how citizens experience the encounter, and whether frontline workers and citizens treat each other equally in citizen-state encounters.
+
+I received my PhD in political science from Aarhus University in November 2021. My work has been published in journals such as *British Journal of Political Science* and *Public Administration*. For more details, see [my publications](research.qmd) or my [Google Scholar profile](https://scholar.google.dk/citations?user=pOmU6WsAAAAJ&hl=da).
 
 ## Most recent work
 
@@ -34,7 +36,7 @@ bib <- "references.bib"
 ```{r}
 #| echo: false
 #| output: asis
-pub_list(bib, theme = "new")
+pub_list(bib, theme = "new", empty = "*No recent publications yet.*")
 ```
 
-### [See all my publications](http://localhost:5354/research.html)
+[See all my publications →](research.qmd)

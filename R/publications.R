@@ -70,8 +70,10 @@ parse_entry <- function(type, body) {
 clean_tex <- function(x) {
   # \u-koder gør filen uafhængig af systemets tegnsæt (virker også på Windows)
   from <- c("{\\aa}", "{\\AA}", "{\\o}", "{\\O}", "{\\ae}", "{\\AE}",
+            "{\\\"u}", "{\\\"U}", "{\\\"o}", "{\\\"O}", "{\\\"a}", "{\\\"A}",
             "\\aa ", "\\o ", "\\ae ", "--")
   to   <- c("\u00e5", "\u00c5", "\u00f8", "\u00d8", "\u00e6", "\u00c6",
+            "\u00fc", "\u00dc", "\u00f6", "\u00d6", "\u00e4", "\u00c4",
             "\u00e5", "\u00f8", "\u00e6", "\u2013")
   for (i in seq_along(from)) x <- gsub(from[i], to[i], x, fixed = TRUE)
   x <- gsub("{", "", x, fixed = TRUE)
@@ -152,12 +154,20 @@ has_kw <- function(e, kw) {
 }
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
-# Brug i et chunk med  results: asis
-pub_list <- function(bib_path, theme = NULL, status = NULL, empty = "*Ingen endnu.*") {
-  bib <- read_bib(bib_path)
-  keep <- Filter(function(e) has_kw(e, theme) && has_kw(e, status), bib)
-  if (length(keep) == 0) { cat(empty, "\n\n"); return(invisible()) }
-  yrs <- vapply(keep, function(e) suppressWarnings(as.numeric(e$year %||% 0)), numeric(1))
+# Sorteringsnøgle for år: tal bruges som de er; "forthcoming"/"accepted"/"in press"
+# lægges øverst (9999); alt andet uden årstal (fx "in progress") nederst (0).
+# Uden dette sorteres artikler med tekst som år (fx year = forthcoming) sidst.
+year_key <- function(e) {
+  y <- trimws(e$year %||% "")
+  n <- suppressWarnings(as.numeric(y))
+  if (!is.na(n)) return(n)
+  if (grepl("forthcoming|accepted|in press", tolower(y))) return(9999)
+  0
+}
+
+# Skriver en liste af poster (nyeste først) som markdown.
+print_entries <- function(keep) {
+  yrs <- vapply(keep, year_key, numeric(1))
   keep <- keep[order(-yrs)]
   for (e in keep) {
     cat("- ", format_entry(e), "\n", sep = "")
@@ -165,4 +175,29 @@ pub_list <- function(bib_path, theme = NULL, status = NULL, empty = "*Ingen endn
     if (!is.null(ab)) cat("\n", ab, sep = "")
   }
   cat("\n")
+}
+
+# Brug i et chunk med  results: asis
+pub_list <- function(bib_path, theme = NULL, status = NULL, empty = "*Ingen endnu.*") {
+  bib <- read_bib(bib_path)
+  keep <- Filter(function(e) has_kw(e, theme) && has_kw(e, status), bib)
+  if (length(keep) == 0) { cat(empty, "\n\n"); return(invisible()) }
+  print_entries(keep)
+}
+
+# Til research-siden: én samlet sektion pr. tema.
+# Publicerede artikler (keyword `published`) står først uden overskrift;
+# working papers (keyword `workingpaper`) kommer under "Working papers",
+# men kun hvis temaet har nogen. Temaer uden poster giver ingen tekst.
+# {.unlisted} holder de gentagne "Working papers"-overskrifter ude af indholdsfortegnelsen.
+pub_section <- function(bib_path, theme) {
+  bib <- read_bib(bib_path)
+  published <- Filter(function(e) has_kw(e, theme) && has_kw(e, "published"), bib)
+  wps       <- Filter(function(e) has_kw(e, theme) && has_kw(e, "workingpaper"), bib)
+  if (length(published) > 0) print_entries(published)
+  if (length(wps) > 0) {
+    cat("\n### Working papers {.unlisted}\n\n")
+    print_entries(wps)
+  }
+  invisible()
 }
