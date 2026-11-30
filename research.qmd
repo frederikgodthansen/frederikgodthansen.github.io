@@ -8,6 +8,7 @@ execute:
 
 ```{r}
 #| include: false
+ABSTRACT_MODE <- "off"
 source("R/publications.R")
 bib <- "references.bib"
 ```
@@ -18,6 +19,7 @@ This part of my research focuses on citizens' institutional trust and especially
 
 ```{r}
 #| output: asis
+ABSTRACT_MODE <- "off"
 pub_section(bib, "trust")
 ```
 
@@ -27,6 +29,7 @@ Encounters with the state are not only evaluated (e.g., through trust), and the 
 
 ```{r}
 #| output: asis
+ABSTRACT_MODE <- "off"
 pub_section(bib, "burdens")
 ```
 
@@ -36,6 +39,7 @@ My third research agenda examines how citizens and frontline workers evaluate an
 
 ```{r}
 #| output: asis
+ABSTRACT_MODE <- "off"
 pub_section(bib, "discrimination")
 ```
 
@@ -45,5 +49,6 @@ This work evaluates programs that support parents' (with children) couple relati
 
 ```{r}
 #| output: asis
+ABSTRACT_MODE <- "off"
 pub_section(bib, "couples")
 ```

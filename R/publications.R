@@ -201,3 +201,16 @@ pub_section <- function(bib_path, theme) {
   }
   invisible()
 }
+
+ABSTRACT_MODE <- "off"
+
+format_abstract <- function(e) {
+  if (ABSTRACT_MODE == "off") return(NULL)
+  if (is.null(e$abstract) || !nzchar(trimws(e$abstract))) return(NULL)
+  
+  txt <- trimws(gsub("[[:space:]]+", " ", clean_tex(e$abstract)))
+  
+  if (ABSTRACT_MODE == "visible") {
+    return(paste0("<div class=\"pub-abstract\"><p>", txt, "</p></div>"))
+  }
+}
